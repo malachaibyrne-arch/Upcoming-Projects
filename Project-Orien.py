@@ -5,6 +5,15 @@ TAB3 = '\n\n\n'
 TAB4 = '\n\n\n\n'
 TAB5 = '\n\n\n\n\n'
 
+# Colour text selectors
+RED = "\033[31m"
+GREEN = "\033[32m"
+BLUE = "\033[34m"
+Yellow = "\033[33m"
+CYAN = "\033[36m"
+BOLD = "\033[1m"
+RESET = '\033[0m'
+
 
 # Integrate these input sections into a user creation dialogue.
 test_cred_user = 'Malachai'
@@ -13,33 +22,34 @@ test_cred_passwd = 'Password1'
 
 def auth_main():
     while True:
-        user = input("Username: ")
-        passwd = input("Password for " + user + ":  ")
+        user = input(f"{GREEN}Username: {RESET}")
+        passwd = input(f"{GREEN}Password for {RESET}" + user + f"{GREEN}:  {RESET}")
         if user == test_cred_user:                                    #edit these lines <-- and VVV when converting login database to a file system
             if passwd == test_cred_passwd:
-                print('\nAuthentication successful: Hello ' + user)
+                print(f'\n{GREEN}Authentication successful: Hello {RESET}' + user)
                 break
             else:
-                print("Error: Username or password is incorrect. Please try again... " + TAB1)
+                print(f"{RED}Error: Username or password is incorrect. Please try again... {RESET}" + TAB1)
         else:
-            print("Error: Username or password is incorrect. Please try again... " + TAB1)
+            print(f"{RED}Error: Username or password is incorrect. Please try again... {RESET}" + TAB1)
 
 
 
 def _menu_():
     print(TAB2 + 'To continue, please select from one of the following...')
-    print("""
+    print(f"""{CYAN}
         1. Reconnaissance
         2. Weaponization
         3. Delivery
         4. Exploitation
         5. Installation
         6. Command and Control
-        7. Percistance
+        7. Percistance{RESET}
     """)
+
     s1_select = input(": ")
     if s1_select == '1':
-        print("""
+        print(f"""{GREEN}
 +=======================================================================+
 |                 .. ...................................................|
 |               . ......................................................|
@@ -80,10 +90,93 @@ def _menu_():
 +_______________________________________________________________________+
 |===================[----- Orien Recon Module-----]=====================|
 +-----------------------------------------------------------------------+
-""")
+{RESET}""")
+        #Print the greeting and service version number.
+        print('Orien Recon Module v1.0.0 BETA\n')
+        Recon_Header  = f"\n{RED}[Orien Recon] | >> {RESET}"
+        print("Welcome to the Orien Recon Module.\nFor help using this module, enter --help for a list of available operations." + TAB2)
 
-    if s1_select == '2':
-            print("""
+        #List of commands for the Orien Recon Module and their function
+        def run_osint():
+            print("Running OSINT")
+
+        def run_sigint():
+            print("Running Signals intelligence famework")
+
+        def run_geoint():
+            print("Running geospacial intelligence framework")
+
+        def run_usr_search():
+            print("Running username search framework")
+
+        def run_social():
+            print("Running social media lookup framework")
+
+        def run_gdork():
+            print("Runninng google dork framework")
+
+        def run_shodan():
+            print("Running shodan queery framework")
+
+        def run_enohp():
+            print("Running reverse phone lookup framework")
+
+        def run_SABRE():
+            print(f"{Yellow} Initialising {BOLD}Orien Sabre{RESET}...")
+
+        def set_wordlist():
+            print("processing... ")
+
+        def run_RecResults():
+            print("processing... ")
+
+        def run_clear_results():
+            print("processing... ")
+    
+        def help_menu():
+             print(f"""
+                 {GREEN}COMMANDS: Modules{RESET}
+                     1. OSINT   | 4. Username Search        | 7. Shodan queery
+                     2. SIGINT  | 5. Social Media Profiles  | 8. Reverse Phone Lookup
+                     3. GEOINT  | 6. Google Dork queery     | 9. Orien Sabre*
+             
+                 {GREEN}COMMANDS: Management{RESET}
+                     A. Use Wordlist...
+                     B. View Results...
+                     C. Clear Results...
+
+                """)
+
+        #Assign each command to its function 'dictionary'.
+        recon_commands = {
+            "1": run_osint,
+            "2": run_sigint,
+            "3": run_geoint,
+            "4": run_usr_search,
+            "5": run_social,
+            "6": run_gdork,
+            "7": run_shodan,
+            "8": run_enohp,
+            "9": run_SABRE,
+            "A": set_wordlist,
+            "B": run_RecResults,
+            "C": run_clear_results,
+            "--help": help_menu,
+        }
+
+        # The Input section that calls for the command , recursive.
+        while True:
+            REC_Input = input(Recon_Header)
+            if REC_Input == '--help':
+                help_menu()
+                pass
+            elif REC_Input in recon_commands:
+                recon_commands[REC_Input]()
+            elif REC_Input == 'exit':
+                break
+
+    elif s1_select == '2':
+            print(f"""{RED}
 +⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡆⠄⠄⠄⠄⠄⠈⢻⣄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⢀⣴⠏⠄⠄⠄⠄⠄⠄⠄⠄⠄. .+
 ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠄⠄⠄⠄⠄⠄⠄⠙⠆⠄⠄⠄⠄⠈⠉⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠈⠉⠄⠄⠄⠄⣠⠞⠁⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄|
 ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠄⠄⠄⠄⠄⠄⠄⠄⠄⠱⣄⠄⠄⠄⠐⠒⠄⠄⣀⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠘⠃⠄⠄⠄⣠⠞⠁⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄|
@@ -122,10 +215,10 @@ def _menu_():
 +____________________________________________________________________+
 |================[Orien Weaponization Module]========================|
 +--------------------------------------------------------------------+
-""")
+{RESET}""")
             
-    if s1_select == '3':
-            print("""
+    elif s1_select == '3':
+            print(f"""{GREEN}
 +======================================================================+
 ⣽⣿⣿⣿⢿⡿⣿⡻⣿⣷⣿⡿⣮⣯⣿⣷⣳⣿⣿⢿⣛⢿⣻⣿⣿⡿⣾⡿⣟⣿⣿⣿⡿⣿⣿⣿⢿⣽⣾⢿⣿⣿⣿⣿⣟⣿⣿⣿⣟⣿⣿⣿⣿⣿⣶⣿⣿⣿⡿⣿⣳⣯⣿⢿⠟⢿⣿⣿⣻⣿|
 ⣾⢿⣿⣿⢿⣿⣿⢿⣿⣿⣿⣿⣿⣿⣾⣝⣻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣗⣻⣿⣽⢿⣿⣿⣵⣟⣯⣿⣿⣿⣻⢿⣿⣿⣻⣿⢿⣯⣿⣿⣿⣫⣿⢿⣿⣟⣿⣿⣿⣿⣿⣿⣿⣿⡽⣿⣿⣾⣝⣿|
@@ -151,10 +244,10 @@ def _menu_():
 +______________________________________________________________________+
 |=====================[Orien Delivery Module]==========================|
 +----------------------------------------------------------------------+
-""")
+{RESET}""")
             
-    if s1_select == '4':
-            print("""
+    elif s1_select == '4':
+            print(f"""{RED}
 +-------------------------------------------------------------------------------+
 |*******************************+...+++..+++*/..+********************************|
 |***********************+...++++++=+++++=+++++=+++++++.+*************************|
@@ -184,9 +277,10 @@ def _menu_():
 |============================[Orien Xploit Module]===============================|
 +--------------------------------------------------------------------------------+
 
-""")
-    if s1_select == '5':
-            print("""
+{RESET}""")
+            
+    elif s1_select == '5':
+            print(f"""{Yellow}
 +--------------------------------------------------------------------------------+
 |++++++++++++++++++++++++=..../... .....................::===++++++++++++++++++++|
 |+++++++++++++++++++++=../..        ....................::::::==+++++++++++++++++|
@@ -217,9 +311,9 @@ def _menu_():
 +--------------------------------------------------------------------------------+
 
 
-""")
-    if s1_select == '6':
-            print("""
+{RESET}""")
+    elif s1_select == '6':
+            print(f"""{RED}
 +-----------------------------------------------------------------------------------+
       .   ..  . |       |  .  ..         |                          |...  .        .|
   .    ...      |       |   ...      .-.....\..                     |  .       ...  |
@@ -258,9 +352,10 @@ def _menu_():
 +___________________________________________________________________________________+
 |================================[Orien  Marionette]================================|
 +-----------------------------------------------------------------------------------+
-""")
-    if s1_select == '7':
-            print("""
+{RESET}""")
+            
+    elif s1_select == '7':
+            print(f"""{CYAN}
 +------------------------------------------------------------------------+
 ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
 ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
@@ -302,7 +397,7 @@ def _menu_():
 +_________________________________________________________________________+
 |=======================[Orien Wonderland Module]=========================|
 +-------------------------------------------------------------------------+
-""")
+{RESET}""")
 
 
 
@@ -315,7 +410,5 @@ def _main_():
     _menu_()
 
 
-
-
-
 _main_()
+
